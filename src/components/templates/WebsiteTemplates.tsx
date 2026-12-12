@@ -7,20 +7,19 @@ import { ExternalLink, MonitorSmartphone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
-import { WEBSITE_TEMPLATES, type WebsiteTemplate } from "@/lib/constants";
+import type { WebsiteTemplate } from "@/lib/constants";
 import { fadeUp, revealTrigger, staggerContainer } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /** Categories in first-seen order, each with every site that belongs to it. */
-const CATEGORIES = WEBSITE_TEMPLATES.reduce<{ name: string; sites: WebsiteTemplate[] }[]>(
-  (groups, site) => {
+function groupByCategory(templates: WebsiteTemplate[]) {
+  return templates.reduce<{ name: string; sites: WebsiteTemplate[] }[]>((groups, site) => {
     const group = groups.find((g) => g.name === site.category);
     if (group) group.sites.push(site);
     else groups.push({ name: site.category, sites: [site] });
     return groups;
-  },
-  [],
-);
+  }, []);
+}
 
 /** Virtual viewport widths the sample site is rendered at before scaling down. */
 const DESKTOP_WIDTH = 1280;
@@ -142,8 +141,13 @@ function SitePreview({ site }: { site: WebsiteTemplate }) {
   );
 }
 
-/** /website-templates body: category tabs, a live preview of the selected site, and its details. */
-export function WebsiteTemplates() {
+/**
+ * /website-templates body: category tabs, a live preview of the selected site, and its details.
+ * `templates` is passed from the server page (rather than imported here) so every site's
+ * details are in the page's HTML, not only the selected one.
+ */
+export function WebsiteTemplates({ templates }: { templates: WebsiteTemplate[] }) {
+  const CATEGORIES = groupByCategory(templates);
   const reduceMotion = useReducedMotion();
   const baseId = useId();
   const [categoryIndex, setCategoryIndex] = useState(0);

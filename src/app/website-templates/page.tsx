@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/common/PageHero";
 import { CTASection } from "@/components/home/CTASection";
 import { WebsiteTemplates } from "@/components/templates/WebsiteTemplates";
-import { COMPANY } from "@/lib/constants";
+import { COMPANY, WEBSITE_TEMPLATES } from "@/lib/constants";
 import { generateBreadcrumbSchema } from "@/lib/seo";
 
 const description =
@@ -41,7 +41,7 @@ export default function WebsiteTemplatesPage() {
         breadcrumbItems={breadcrumbItems}
       />
 
-      <WebsiteTemplates />
+      <WebsiteTemplates templates={WEBSITE_TEMPLATES} />
 
       <CTASection
         title="Want a website like this for your business?"
