@@ -31,7 +31,7 @@ interface FormValues {
 type FormErrors = Partial<Record<keyof FormValues, string>>;
 type Status = "idle" | "submitting" | "success" | "error";
 
-/** Formats digits as they're typed into the common `0449 963 677` AU mobile grouping. */
+/** Formats digits as they're typed into the common `0400 000 000` AU mobile grouping. */
 function formatAustralianPhone(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 10);
   if (digits.length <= 4) return digits;
@@ -152,7 +152,7 @@ export function ContactForm({
                 type="tel"
                 inputMode="tel"
                 autoComplete="tel"
-                placeholder="0449 963 677"
+                placeholder="0400 000 000"
                 value={values.phone}
                 onChange={handleChange("phone")}
                 error={errors.phone}
