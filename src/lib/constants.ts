@@ -649,9 +649,58 @@ export interface NavLink {
 
 export const NAV_LINKS: NavLink[] = [
   { label: "Services", href: "/services" },
+  { label: "Website Templates", href: "/website-templates" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/#contact" },
+];
+
+export interface WebsiteTemplate {
+  /** Tab label on /website-templates. Sites sharing a category are grouped under one tab. */
+  category: string;
+  name: string;
+  /** One plain sentence — no made-up stats. */
+  description: string;
+  /** Live sample site. Must allow framing by ithelpers.com.au (CSP frame-ancestors) for the preview to show. */
+  url: string;
+}
+
+/**
+ * Sample websites shown on /website-templates.
+ *
+ * TEMPLATE CUSTOMIZATION POINT: to add a site, add one entry here — the
+ * category tabs, preview and sitemap need no other changes. A new category
+ * gets its own tab; a second site in an existing category appears as a
+ * choice inside that tab.
+ */
+export const WEBSITE_TEMPLATES: WebsiteTemplate[] = [
+  {
+    category: "Restaurant",
+    name: "Lazeez",
+    description:
+      "A Lebanese restaurant and catering website with the menu, catering, events and reservations.",
+    url: "https://lazeez.ithelpers.com.au/",
+  },
+  {
+    category: "Café",
+    name: "Toast N Roast",
+    description:
+      "A café and dessert bar website showing off its toasts, pastries, specialty coffee and desserts.",
+    url: "https://toast-n-roast.ithelpers.com.au/",
+  },
+  {
+    category: "Hairdresser",
+    name: "Hair Management",
+    description: "A hair salon website presenting its cuts, colour and treatment services.",
+    url: "https://hairmanagement.ithelpers.com.au/",
+  },
+  {
+    category: "Car Mechanic",
+    name: "Apex Precision Mechanical",
+    description:
+      "A car mechanic website covering diagnostics, logbook servicing and mechanical repairs.",
+    url: "https://mechanic.ithelpers.com.au/",
+  },
 ];
 
 export const CTA = {

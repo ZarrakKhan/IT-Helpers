@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 const ICON_TRANSITION = { duration: 0.25, ease: EASE_OUT_PREMIUM };
 const PANEL_TRANSITION = { duration: 0.3, ease: EASE_OUT_PREMIUM };
 
-// Services / About / FAQ left, Contact + Get Support right — a 4-link list
-// split into a fixed 2/2 grid rather than derived generically, since
-// `NAV_LINKS` has no natural column boundary of its own.
+// Services / Website Templates / About left, FAQ / Contact + Get Support
+// right — a 5-link list split into a fixed 3/3 grid rather than derived
+// generically, since `NAV_LINKS` has no natural column boundary of its own.
 const LEFT_LINKS = NAV_LINKS.slice(0, 3);
 const RIGHT_LINKS = NAV_LINKS.slice(3);
 
