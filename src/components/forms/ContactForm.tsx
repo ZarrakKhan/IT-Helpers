@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { FormInput } from "@/components/forms/FormInput";
 import { Button } from "@/components/ui/Button";
+import { trackEvent } from "@/lib/analytics";
 import { COMPANY } from "@/lib/constants";
 import { EASE_OUT_PREMIUM } from "@/lib/motion";
 import { validateContactForm } from "@/lib/validation";
@@ -88,6 +89,8 @@ export function ContactForm({
         return;
       }
       setStatus("success");
+      // No form values are sent — the event only records that a lead came in.
+      trackEvent("generate_lead");
       onSuccess?.();
     } catch {
       setErrorMessage("Something went wrong sending your message.");

@@ -25,6 +25,7 @@ export function generateOrganizationSchema() {
       "IT Helpers supports Sydney businesses and individuals across IT support, cloud & Microsoft 365, cybersecurity & networking, websites & custom software, AI automation, social media, online marketing, data services, and IT consulting.",
     telephone: COMPANY.phoneIntl,
     email: COMPANY.email,
+    taxID: COMPANY.abnDigits,
     address: {
       "@type": "PostalAddress",
       streetAddress: "826 Hume Highway",
@@ -47,6 +48,7 @@ export function generateLocalBusinessSchema() {
     url: SITE_URL,
     telephone: COMPANY.phoneIntl,
     email: COMPANY.email,
+    taxID: COMPANY.abnDigits,
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",

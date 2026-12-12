@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Inter } from "next/font/google";
 import { FloatingNav } from "@/components/navigation/FloatingNav";
 import { Footer } from "@/components/common/Footer";
+import { Analytics } from "@/components/common/Analytics";
 import { COMPANY } from "@/lib/constants";
 import { generateLocalBusinessSchema, generateOrganizationSchema } from "@/lib/seo";
 import "./globals.css";
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
         </div>
       </body>
+      <Analytics />
     </html>
   );
 }

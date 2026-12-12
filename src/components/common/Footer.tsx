@@ -90,9 +90,12 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs sm:flex-row">
-          <p>
-            &copy; {year} {COMPANY.name}. All rights reserved.
-          </p>
+          <div className="text-center sm:text-left">
+            <p>
+              &copy; {year} {COMPANY.name}. All rights reserved.
+            </p>
+            <p className="mt-1">{`ABN ${COMPANY.abn}`}</p>
+          </div>
           <div className="flex gap-6">
             <Link href="/privacy" className="link-animated transition-colors hover:text-white">
               Privacy Policy

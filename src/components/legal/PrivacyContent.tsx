@@ -10,8 +10,8 @@ import { fadeUp, revealTrigger, staggerContainer } from "@/lib/motion";
  * TEMPLATE CUSTOMIZATION POINT: Replace with actual legal review before
  * launch. This is placeholder content for structure only — it is written
  * to be a reasonable, honest starting point (it reflects what this
- * codebase actually does: the contact form, Resend, no analytics/cookies
- * today), but it has not been reviewed by a lawyer and should be before
+ * codebase actually does: the contact form, Resend, and Google Analytics
+ * with cookies), but it has not been reviewed by a lawyer and should be before
  * this site goes live to real customers.
  */
 const sections = [
@@ -36,16 +36,20 @@ const sections = [
     heading: "Information we collect",
     body: (
       <>
-        <p>We only collect personal information you provide directly to us, specifically:</p>
+        <p>We collect information in two ways:</p>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>
             <strong className="font-semibold text-ink">Contact form submissions</strong> — your
             name, email address, message, and phone number if you choose to provide it.
           </li>
+          <li>
+            <strong className="font-semibold text-ink">Website usage (Google Analytics)</strong> —
+            the pages you visit, how long you stay, your device and browser type, your approximate
+            location (city level), and how you found the site.
+          </li>
         </ul>
         <p className="mt-3">
-          We don&rsquo;t use analytics, tracking cookies, or advertising pixels on this site at this
-          time.
+          We don&rsquo;t use advertising pixels on this site.
         </p>
       </>
     ),
@@ -92,12 +96,45 @@ const sections = [
     ),
   },
   {
+    heading: "Google Analytics",
+    body: (
+      <>
+        <p>
+          We use Google Analytics to understand how visitors use this site, so we can improve it.
+          We also record when someone sends the contact form or taps a phone number, but no names,
+          email addresses, phone numbers or messages are sent to Google Analytics.
+        </p>
+        <p>
+          This data is processed by Google. You can read{" "}
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-animated font-medium text-accent-ui"
+          >
+            Google&rsquo;s privacy policy
+          </a>
+          , or stop Google Analytics from collecting your data with the{" "}
+          <a
+            href="https://tools.google.com/dlpage/gaoptout"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-animated font-medium text-accent-ui"
+          >
+            Google Analytics opt-out browser add-on
+          </a>
+          .
+        </p>
+      </>
+    ),
+  },
+  {
     heading: "Cookies",
     body: (
       <p>
-        This website does not currently set analytics, advertising, or tracking cookies. If that
-        changes in the future, this policy will be updated to describe what&rsquo;s used and how to
-        opt out.
+        Google Analytics uses cookies to tell visits apart and measure how the site is used. We
+        don&rsquo;t set advertising cookies. You can block or delete cookies in your browser
+        settings, or use the opt-out add-on above.
       </p>
     ),
   },
@@ -158,7 +195,7 @@ const sections = [
 
 // TEMPLATE CUSTOMIZATION POINT: bump this whenever the policy content
 // actually changes — it should reflect the last real edit, not "today".
-const LAST_UPDATED = "24 September 2026";
+const LAST_UPDATED = "13 December 2026";
 
 /** Body content for /privacy, below the PageHero. */
 export function PrivacyContent() {

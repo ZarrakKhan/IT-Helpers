@@ -20,6 +20,10 @@ export interface CompanyInfo {
   addressPostcode: string;
   addressCountry: string;
   abn: string;
+  /** ABN digits only, no spaces — used as `taxID` in the JSON-LD schema. */
+  abnDigits: string;
+  /** Google Analytics 4 Measurement ID (public, not a secret). */
+  gaMeasurementId: string;
 }
 
 export const COMPANY: CompanyInfo = {
@@ -35,8 +39,11 @@ export const COMPANY: CompanyInfo = {
   addressRegion: "NSW",
   addressPostcode: "2197",
   addressCountry: "AU",
-  // TEMPLATE CUSTOMIZATION POINT: replace with the registered ABN.
-  abn: "PLACEHOLDER_ABN",
+  // TEMPLATE CUSTOMIZATION POINT: replace with the client's registered ABN.
+  abn: "19 217 292 044",
+  abnDigits: "19217292044",
+  // TEMPLATE CUSTOMIZATION POINT: replace with the client's GA4 Measurement ID.
+  gaMeasurementId: "G-85K51HKQXE",
 };
 
 export interface Service {
