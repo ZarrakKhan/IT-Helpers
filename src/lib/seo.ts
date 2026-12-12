@@ -23,7 +23,7 @@ export function generateOrganizationSchema() {
     logo: `${SITE_URL}/logo.png`,
     description:
       "IT Helpers supports Sydney businesses and individuals across IT support, cloud & Microsoft 365, cybersecurity & networking, websites & custom software, AI automation, social media, online marketing, data services, and IT consulting.",
-    telephone: COMPANY.phoneHref.replace("tel:", ""),
+    telephone: COMPANY.phoneIntl,
     email: COMPANY.email,
     address: {
       "@type": "PostalAddress",
@@ -45,7 +45,7 @@ export function generateLocalBusinessSchema() {
     name: COMPANY.name,
     image: `${SITE_URL}/og-image.png`,
     url: SITE_URL,
-    telephone: COMPANY.phoneHref.replace("tel:", ""),
+    telephone: COMPANY.phoneIntl,
     email: COMPANY.email,
     priceRange: "$$",
     address: {

@@ -12,6 +12,7 @@ export interface CompanyInfo {
   website: string;
   phone: string;
   phoneHref: string;
+  phoneIntl: string;
   email: string;
   address: string;
   addressLocality: string;
@@ -25,8 +26,9 @@ export const COMPANY: CompanyInfo = {
   name: "IT Helpers",
   tagline: "Your trusted partner in IT support",
   website: "ithelpers.com.au",
-  phone: "0421 300 524",
-  phoneHref: "tel:+61421300524",
+  phone: "0449 963 677",
+  phoneHref: "tel:+61449963677",
+  phoneIntl: "+61 449 963 677",
   email: "ithelpers01@gmail.com",
   address: "826 Hume Highway, Bass Hill NSW 2197",
   addressLocality: "Bass Hill",
