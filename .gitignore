@@ -39,3 +39,6 @@ next-env.d.ts
 
 # project-specific
 .claude/skills/ui-ux-pro-max/node_modules
+
+# private session notes (public repo)
+SESSION-LOG.md
